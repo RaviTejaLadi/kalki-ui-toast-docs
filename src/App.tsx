@@ -17,21 +17,20 @@ import SectionHeader from './components/ui/SectionHeader';
 
 function App() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="docs-shell min-h-screen bg-background text-foreground">
       <TopBar />
 
-      <main className="relative min-w-0 pt-14">
+      <main className="min-w-0">
         <HeroSection />
         <ToastInstallationCard />
 
-        <section id="examples" className="section-muted scroll-mt-14">
-          <div className="container relative py-20 sm:py-24">
+        <section id="examples" className="section-muted">
+          <div className="docs-width relative py-10 sm:py-14">
             <SectionHeader
-              eyebrow="Playground"
               title="Interactive examples"
               description="Every example imports from kalki-ui-toast and drives the live toaster on this page."
             />
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
               <BasicToast />
               <ActionsExample />
               <PromiseExample />
@@ -43,26 +42,24 @@ function App() {
         </section>
 
         <section id="customize" className="scroll-mt-14">
-          <div className="container py-20 sm:py-24">
+          <div className="docs-width py-10 sm:py-14">
             <SectionHeader
-              eyebrow="Customize"
               title="Positions and variants"
               description="Place toasts on any edge and preview every built-in visual style."
             />
-            <div className="grid gap-5 lg:grid-cols-2 lg:items-stretch">
+            <div className="grid gap-3 lg:grid-cols-2 lg:items-stretch">
               <PositionsExample />
               <VariantsExample />
             </div>
-            <div className="mt-5">
+            <div className="mt-3">
               <ToastBomb />
             </div>
           </div>
         </section>
 
-        <section id="docs" className="section-muted scroll-mt-14">
-          <div className="container relative py-20 sm:py-24">
+        <section id="docs" className="section-muted">
+          <div className="docs-width relative py-10 sm:py-14">
             <SectionHeader
-              eyebrow="Documentation"
               title="Get started"
               description="Install the package, mount Toaster, and call toast from anywhere."
             />
@@ -71,9 +68,8 @@ function App() {
         </section>
 
         <section id="api" className="scroll-mt-14">
-          <div className="container py-20 sm:py-24">
+          <div className="docs-width py-10 sm:py-14">
             <SectionHeader
-              eyebrow="Reference"
               title="API"
               description="Full surface of kalki-ui-toast: methods, options, Toaster props, the hook, CSS variables, and a11y behavior."
             />

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import App from './App';
 import 'kalki-ui/styles.css';
 import './index.css';
+import './docs.css';
 import { Toaster } from 'kalki-ui-toast';
 import { ThemeProvider, useTheme } from './components/context/ThemeContext.js';
 import { useToastStore } from './store/useToastPositionStore';

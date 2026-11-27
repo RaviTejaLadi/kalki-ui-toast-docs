@@ -1,46 +1,66 @@
-import { Github } from 'lucide-react';
+import { Github, Menu } from 'lucide-react';
 import Logo from './Logo';
 import { ThemeToggle } from './ThemeToggle';
-import { Button } from 'kalki-ui';
 
 const GITHUB_URL = 'https://github.com/RaviTejaLadi/kalki-ui-toast';
 
 const menu = [
+  { title: 'Get started', url: '#docs' },
   { title: 'Examples', url: '#examples' },
   { title: 'Customize', url: '#customize' },
-  { title: 'Docs', url: '#docs' },
   { title: 'API', url: '#api' },
 ];
 
 const TopBar = () => {
   return (
-    <header className="fixed top-0 z-50 flex h-14 w-full items-center justify-between border-b border-border/70 bg-background/80 px-4 backdrop-blur-md supports-[backdrop-filter]:bg-background/70 sm:px-6 lg:px-10">
-      <nav className="flex w-full items-center justify-between gap-6">
-        <div className="flex items-center gap-8">
-          <a href="/" className="w-auto shrink-0" aria-label="Kalki UI Toast">
-            <Logo />
-          </a>
-          <div className="hidden items-center gap-0.5 sm:flex">
-            {menu.map((item) => (
-              <a
-                key={item.title}
-                href={item.url}
-                className="inline-flex h-8 items-center justify-center rounded-md px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-              >
-                {item.title}
-              </a>
-            ))}
-          </div>
-        </div>
-        <div className="flex items-center gap-1.5">
+    <header className="docs-header sticky top-0 z-50 border-b border-border">
+      <div className="docs-width flex h-14 items-center gap-6 lg:gap-10">
+        <a href="/" className="shrink-0 rounded-md" aria-label="Kalki UI Toast home">
+          <Logo />
+        </a>
+        <nav aria-label="Main navigation" className="hidden items-center gap-1 md:flex">
+          {menu.map(({ title, url }) => (
+            <a key={url} href={url} className="docs-nav-link">
+              {title}
+            </a>
+          ))}
+        </nav>
+        <div className="ml-auto flex items-center gap-1">
           <ThemeToggle />
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            <Button variant="ghost" size="xs" aria-label="View source code">
-              <Github className="h-4 w-4" />
-            </Button>
+          <a
+            className="docs-icon"
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Kalki UI Toast on GitHub"
+          >
+            <Github size={18} aria-hidden="true" />
           </a>
+          <details className="relative md:hidden">
+            <summary
+              className="docs-icon cursor-pointer list-none [&::-webkit-details-marker]:hidden"
+              aria-label="Main menu"
+            >
+              <Menu size={20} aria-hidden="true" />
+            </summary>
+            <nav
+              aria-label="Mobile navigation"
+              className="absolute right-0 top-full mt-2 grid w-40 rounded-xl border border-border bg-card p-2 shadow-sm"
+            >
+              {menu.map(({ title, url }) => (
+                <a
+                  key={url}
+                  href={url}
+                  className="docs-nav-link"
+                  onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
+                >
+                  {title}
+                </a>
+              ))}
+            </nav>
+          </details>
         </div>
-      </nav>
+      </div>
     </header>
   );
 };

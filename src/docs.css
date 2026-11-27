@@ -1,0 +1,138 @@
+:root {
+  --docs-accent: #5034b6;
+  --docs-hover: #43269d;
+
+  --docs-solid: #5638c8;
+  --docs-wash: #f2eeff;
+}
+
+.dark {
+  --docs-accent: #c8b8ff;
+  --docs-hover: #5b3cbe;
+
+  --docs-solid: #6546d0;
+  --docs-wash: #29223b;
+}
+
+.docs-width {
+  width: min(100% - clamp(2rem, 7vw, 6rem), 76rem);
+  margin-inline: auto;
+}
+
+.docs-header {
+  background: hsl(var(--card) / 0.94);
+  backdrop-filter: blur(12px);
+}
+
+.docs-wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  color: hsl(var(--foreground));
+  font: 750 1rem/1.2 var(--font-ui);
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+}
+
+.docs-brand-mark {
+  display: grid;
+  place-items: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border-radius: 0.55rem;
+  background: var(--docs-solid);
+  color: white;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 24%);
+}
+
+.docs-page-title {
+  color: hsl(var(--foreground));
+  font-size: clamp(1.875rem, 3.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.25;
+}
+
+.docs-display {
+  max-width: 18ch;
+  text-wrap: balance;
+  font-size: clamp(2.75rem, 6.5vw, 5.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.065em;
+}
+
+.docs-action,
+.docs-icon,
+.docs-nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 2.5rem;
+  border-radius: 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  transition: background-color 150ms, color 150ms, border-color 150ms;
+}
+
+.docs-action {
+  padding: 0.65rem 1rem;
+}
+.docs-action-primary {
+  background: var(--docs-solid);
+  color: white;
+}
+.docs-action-primary:hover {
+  background: var(--docs-hover);
+  color: white;
+}
+.docs-action-secondary {
+  border: 1px solid hsl(var(--border));
+  background: hsl(var(--card));
+}
+.docs-action-secondary:hover,
+.docs-icon:hover,
+.docs-nav-link:hover {
+  background: hsl(var(--muted));
+  color: hsl(var(--foreground));
+}
+
+.docs-icon {
+  justify-content: center;
+  width: 2.5rem;
+}
+.docs-nav-link {
+  padding-inline: 0.75rem;
+  color: hsl(var(--muted-foreground));
+}
+.docs-demo {
+  box-shadow: 0 1px 3px rgb(15 10 30 / 6%);
+}
+.docs-demo-stage {
+  background-image: radial-gradient(hsl(var(--foreground) / 0.13) 1px, transparent 1px),
+    linear-gradient(145deg, hsl(var(--muted)), var(--docs-wash));
+  background-size: 16px 16px, 100% 100%;
+  background-color: hsl(var(--background));
+}
+
+.docs-shell :where(a, button, input, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--docs-accent);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-shell :where(.docs-action, .docs-icon, .docs-nav-link) {
+    transition: none;
+  }
+}
+
+.docs-preview-card {
+  display: flex;
+  min-height: 9rem;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 1px solid hsl(var(--border));
+  border-radius: 0.65rem;
+  background: hsl(var(--card));
+}

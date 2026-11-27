@@ -5,7 +5,7 @@ const GITHUB_URL = 'https://github.com/RaviTejaLadi/kalki-ui-toast';
 const Footer = () => {
   return (
     <footer className="border-t border-border/70 bg-card/40">
-      <div className="container flex flex-col gap-8 py-10 sm:flex-row sm:items-center sm:justify-between">
+      <div className="docs-width flex flex-col gap-6 py-10 sm:flex-row sm:items-center sm:justify-between">
         <a href="/" className="inline-flex items-center" aria-label="Kalki UI Toast">
           <Logo />
         </a>

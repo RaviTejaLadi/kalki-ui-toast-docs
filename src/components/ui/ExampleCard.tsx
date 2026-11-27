@@ -35,13 +35,12 @@ export const ExampleCard = ({
   return (
     <article
       className={cn(
-        'group relative flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-card p-5 shadow-sm transition-all duration-300 sm:p-6',
-        'hover:-translate-y-1 hover:border-primary/30 hover:shadow-xl hover:shadow-primary/5',
+        'docs-preview-card h-full min-w-0',
+
         className
       )}
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-      <div className="mb-5 flex items-start gap-3.5">
+      <div className="flex items-start gap-3">
         <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', accents[accent])}>
           {icon}
         </div>
@@ -77,12 +76,9 @@ export const PlaygroundPanel = ({
 }: PlaygroundPanelProps) => {
   return (
     <article
-      className={cn(
-        'flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-border/70 bg-card shadow-sm',
-        className
-      )}
+      className={cn('flex h-full min-w-0 flex-col overflow-hidden rounded-xl border border-border bg-card', className)}
     >
-      <header className="flex items-start gap-3.5 border-b border-border/60 bg-muted/20 px-5 py-5 sm:px-6">
+      <header className="flex items-start gap-3.5 border-b border-border bg-muted/20 px-4 py-4 sm:px-6">
         <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl', accents[accent])}>
           {icon}
         </div>
