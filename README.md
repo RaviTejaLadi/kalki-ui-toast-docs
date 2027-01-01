@@ -1,6 +1,6 @@
 # Kalki UI Toast — Documentation Site
 
-Interactive documentation, live `<Toaster />` studio, copy-paste examples gallery, guides, and full API reference for [`kalki-ui-toast`](https://www.npmjs.com/package/kalki-ui-toast).
+Interactive documentation, live `<Toaster />` studio, copy-paste examples gallery, guides, and full API reference for [`kalki-ui-toast`](https://www.npmjs.com/package/kalki-ui-toast). Built exclusively with [`kalki-ui`](https://www.npmjs.com/package/kalki-ui) **v3.3.0** components (zero shadcn or extra UI library bloat).
 
 **[Visit the live site →](https://kalki-ui-toast-docs.vercel.app/)**
 

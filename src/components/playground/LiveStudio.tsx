@@ -2,13 +2,24 @@ import { useMemo } from 'react';
 import {
   Bell,
   Clock,
+  Layers,
   RotateCcw,
   SlidersHorizontal,
+  Sparkles,
   Trash2,
   Zap,
-  Layers,
-  Sparkles,
 } from 'lucide-react';
+import {
+  Badge,
+  Button,
+  Card,
+  Code,
+  Empty,
+  SectionHeader,
+  SegmentedControl,
+  Slider,
+  Switch,
+} from 'kalki-ui';
 import {
   toast,
   useToast,
@@ -19,10 +30,7 @@ import {
   type ToastVariant,
 } from 'kalki-ui-toast';
 import { useToastConfigStore } from '@/store/useToastConfigStore';
-import { Button } from '@/components/ui/Button';
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 
 const POSITIONS: { value: ToastPosition; label: string; short: string; posClass: string }[] = [
@@ -32,13 +40,6 @@ const POSITIONS: { value: ToastPosition; label: string; short: string; posClass:
   { value: 'bottom-left', label: 'Bottom left', short: 'BL', posClass: 'bottom-2.5 left-2.5' },
   { value: 'bottom-center', label: 'Bottom center', short: 'BC', posClass: 'bottom-2.5 left-1/2 -translate-x-1/2' },
   { value: 'bottom-right', label: 'Bottom right', short: 'BR', posClass: 'bottom-2.5 right-2.5' },
-];
-
-const DURATION_PRESETS: { label: string; value: number | false }[] = [
-  { label: '2s', value: 2000 },
-  { label: '4.5s', value: 4500 },
-  { label: '8s', value: 8000 },
-  { label: 'Sticky', value: false },
 ];
 
 const VARIANT_DOTS: Record<ToastVariant, string> = {
@@ -53,47 +54,6 @@ const VARIANT_DOTS: Record<ToastVariant, string> = {
   light: 'bg-zinc-200 border border-zinc-400',
   dark: 'bg-zinc-900 border border-zinc-600',
 };
-
-function ToggleRow({
-  label,
-  hint,
-  checked,
-  onChange,
-}: {
-  label: string;
-  hint?: string;
-  checked: boolean;
-  onChange: (next: boolean) => void;
-}) {
-  return (
-    <button
-      type="button"
-      role="switch"
-      aria-checked={checked}
-      onClick={() => onChange(!checked)}
-      className="flex w-full items-center justify-between gap-3 rounded-lg border border-border/70 bg-background/70 px-3 py-2 text-left transition-colors hover:border-foreground/20"
-    >
-      <div className="min-w-0">
-        <p className="text-[12.5px] font-medium text-foreground">{label}</p>
-        {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
-      </div>
-      <span
-        aria-hidden="true"
-        className={cn(
-          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full transition-colors',
-          checked ? 'bg-[var(--brand)]' : 'bg-muted-foreground/30'
-        )}
-      >
-        <span
-          className={cn(
-            'inline-block h-3.5 w-3.5 rounded-full bg-white shadow transition-transform',
-            checked ? 'translate-x-[18px]' : 'translate-x-[3px]'
-          )}
-        />
-      </span>
-    </button>
-  );
-}
 
 export function LiveStudio() {
   const cfg = useToastConfigStore();
@@ -155,27 +115,31 @@ ${formatted}
   };
 
   return (
-    <section id="playground" className="band-subtle scroll-mt-16 py-16 sm:py-20">
+    <section id="playground" className="band-subtle scroll-mt-20 py-16 sm:py-20">
       <div className="site-container relative">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow="Interactive Studio"
-            title="Configure <Toaster /> live"
-            description="Every toggle updates the real toaster mounted on this page and rewrites the copy-paste snippet instantly."
-            className="mb-8"
-          />
-          <div className="mb-8 flex flex-wrap items-center gap-2">
-            <Badge tone="brand">{toasts.length} active</Badge>
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeader variant="transparent" size="lg" className="max-w-2xl p-0">
+            <SectionHeader.Title className="section-title">
+              Configure &lt;Toaster /&gt; live
+            </SectionHeader.Title>
+            <SectionHeader.SubTitle className="mt-2 text-base text-muted-foreground">
+              Every kalki-ui control updates the real toaster mounted on this page and rewrites the snippet instantly.
+            </SectionHeader.SubTitle>
+          </SectionHeader>
+
+          <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="primary" pill>{toasts.length} active</Badge>
             <Button variant="ghost" size="xs" onClick={() => cfg.resetConfig()}>
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              Reset defaults
+              <Button.Icon>
+                <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button.Icon>
+              <Button.Text>Reset defaults</Button.Text>
             </Button>
           </div>
         </div>
 
         <div className="grid gap-5 lg:grid-cols-[1.08fr_0.92fr]">
-          {/* Controls Panel */}
-          <div className="studio-card space-y-6 p-5 sm:p-6">
+          <Card className="space-y-6 p-5 sm:p-6">
             <div className="flex items-center justify-between gap-2 border-b border-border pb-4">
               <div className="flex items-center gap-2">
                 <SlidersHorizontal className="h-4 w-4 text-[var(--brand-fg)]" aria-hidden="true" />
@@ -186,36 +150,30 @@ ${formatted}
               </Button>
             </div>
 
-            {/* Position picker */}
             <div>
               <p className="mb-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-muted-foreground">
-                Position — <span className="font-mono text-foreground">{cfg.position}</span>
+                Position — <Code variant="primary">{cfg.position}</Code>
               </p>
               <div className="playground-stage relative h-36 overflow-hidden rounded-xl border border-border">
                 {POSITIONS.map(({ value, label, short, posClass }) => {
                   const active = cfg.position === value;
                   return (
-                    <button
+                    <Button
                       key={value}
-                      type="button"
+                      size="xs"
+                      variant={active ? 'primary' : 'outline'}
                       aria-label={label}
                       aria-pressed={active}
+                      className={cn('absolute min-w-[2.7rem] font-mono', posClass)}
                       onClick={() => {
                         cfg.setConfig('position', value);
                         toast.success(`Moved to ${value}`, {
                           description: 'Click any trigger below to stack here.',
                         });
                       }}
-                      className={cn(
-                        'absolute min-w-[2.7rem] rounded-lg border px-2.5 py-1.5 font-mono text-[11px] font-semibold transition-all',
-                        posClass,
-                        active
-                          ? 'border-[var(--brand)] bg-[var(--brand)] text-white shadow-sm shadow-[var(--brand)]/30'
-                          : 'border-border bg-card text-muted-foreground hover:border-foreground/30 hover:text-foreground'
-                      )}
                     >
                       {short}
-                    </button>
+                    </Button>
                   );
                 })}
                 <div className="pointer-events-none flex h-full items-center justify-center">
@@ -226,223 +184,194 @@ ${formatted}
               </div>
             </div>
 
-            {/* Quick segmented choices */}
             <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <p className="mb-2 text-xs font-semibold text-foreground">Duration</p>
-                <div className="grid grid-cols-4 gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                  {DURATION_PRESETS.map((preset) => {
-                    const active = cfg.duration === preset.value;
-                    return (
-                      <button
-                        key={preset.label}
-                        type="button"
-                        onClick={() => cfg.setConfig('duration', preset.value)}
-                        className={cn(
-                          'rounded-md py-1.5 text-[11.5px] font-medium transition-colors',
-                          active
-                            ? 'bg-card text-foreground shadow-sm ring-1 ring-border'
-                            : 'text-muted-foreground hover:text-foreground'
-                        )}
-                      >
-                        {preset.label}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-foreground">Duration</p>
+                <SegmentedControl
+                  size="xs"
+                  fullWidth
+                  value={String(cfg.duration)}
+                  onChange={(v) => cfg.setConfig('duration', v === 'false' ? false : Number(v))}
+                  data={[
+                    { value: '2000', label: '2s' },
+                    { value: '4500', label: '4.5s' },
+                    { value: '8000', label: '8s' },
+                    { value: 'false', label: 'Sticky' },
+                  ]}
+                  aria-label="Toast duration"
+                />
               </div>
 
-              <div>
-                <p className="mb-2 text-xs font-semibold text-foreground">Theme</p>
-                <div className="grid grid-cols-4 gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                  {(['sync', 'system', 'light', 'dark'] as const).map((mode) => {
-                    const active = cfg.themeOverride === mode;
-                    return (
-                      <button
-                        key={mode}
-                        type="button"
-                        onClick={() => cfg.setConfig('themeOverride', mode as ToastTheme | 'sync')}
-                        className={cn(
-                          'rounded-md py-1.5 text-[11.5px] font-medium capitalize transition-colors',
-                          active
-                            ? 'bg-card text-foreground shadow-sm ring-1 ring-border'
-                            : 'text-muted-foreground hover:text-foreground'
-                        )}
-                      >
-                        {mode}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-foreground">Theme</p>
+                <SegmentedControl
+                  size="xs"
+                  fullWidth
+                  value={cfg.themeOverride}
+                  onChange={(v) => cfg.setConfig('themeOverride', v as ToastTheme | 'sync')}
+                  data={[
+                    { value: 'sync', label: 'Sync' },
+                    { value: 'system', label: 'System' },
+                    { value: 'light', label: 'Light' },
+                    { value: 'dark', label: 'Dark' },
+                  ]}
+                  aria-label="Toaster theme"
+                />
               </div>
 
-              <div>
-                <p className="mb-2 text-xs font-semibold text-foreground">Swipe direction</p>
-                <div className="grid grid-cols-4 gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                  {(['both', 'right', 'left', 'none'] as ToastSwipeDirection[]).map((dir) => {
-                    const active = cfg.swipeDirection === dir;
-                    return (
-                      <button
-                        key={dir}
-                        type="button"
-                        onClick={() => cfg.setConfig('swipeDirection', dir)}
-                        className={cn(
-                          'rounded-md py-1.5 text-[11.5px] font-medium capitalize transition-colors',
-                          active
-                            ? 'bg-card text-foreground shadow-sm ring-1 ring-border'
-                            : 'text-muted-foreground hover:text-foreground'
-                        )}
-                      >
-                        {dir}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-foreground">Swipe direction</p>
+                <SegmentedControl
+                  size="xs"
+                  fullWidth
+                  value={cfg.swipeDirection}
+                  onChange={(v) => cfg.setConfig('swipeDirection', v as ToastSwipeDirection)}
+                  data={[
+                    { value: 'both', label: 'Both' },
+                    { value: 'right', label: 'Right' },
+                    { value: 'left', label: 'Left' },
+                    { value: 'none', label: 'None' },
+                  ]}
+                  aria-label="Swipe direction"
+                />
               </div>
 
-              <div>
-                <p className="mb-2 text-xs font-semibold text-foreground">Text direction</p>
-                <div className="grid grid-cols-2 gap-1 rounded-lg border border-border bg-muted/40 p-1">
-                  {(['ltr', 'rtl'] as ToastDir[]).map((d) => {
-                    const active = cfg.dir === d;
-                    return (
-                      <button
-                        key={d}
-                        type="button"
-                        onClick={() => cfg.setConfig('dir', d)}
-                        className={cn(
-                          'rounded-md py-1.5 font-mono text-[11.5px] font-medium uppercase transition-colors',
-                          active
-                            ? 'bg-card text-foreground shadow-sm ring-1 ring-border'
-                            : 'text-muted-foreground hover:text-foreground'
-                        )}
-                      >
-                        {d}
-                      </button>
-                    );
-                  })}
-                </div>
+              <div className="space-y-2">
+                <p className="text-xs font-semibold text-foreground">Text direction</p>
+                <SegmentedControl
+                  size="xs"
+                  fullWidth
+                  value={cfg.dir}
+                  onChange={(v) => cfg.setConfig('dir', v as ToastDir)}
+                  data={[
+                    { value: 'ltr', label: 'LTR' },
+                    { value: 'rtl', label: 'RTL' },
+                  ]}
+                  aria-label="Text direction"
+                />
               </div>
             </div>
 
-            {/* Sliders */}
             <div className="grid gap-4 sm:grid-cols-3">
-              <label className="block space-y-1.5">
-                <span className="flex justify-between text-xs font-medium text-foreground">
-                  <span>Visible max</span>
-                  <span className="font-mono text-muted-foreground">{cfg.visibleToasts}</span>
-                </span>
-                <input
-                  type="range"
-                  min={1}
-                  max={8}
-                  value={cfg.visibleToasts}
-                  onChange={(e) => cfg.setConfig('visibleToasts', Number(e.target.value))}
-                  className="studio-range"
-                />
-              </label>
-
-              <label className="block space-y-1.5">
-                <span className="flex justify-between text-xs font-medium text-foreground">
-                  <span>Offset</span>
-                  <span className="font-mono text-muted-foreground">{cfg.offset}px</span>
-                </span>
-                <input
-                  type="range"
-                  min={8}
-                  max={48}
-                  step={2}
-                  value={cfg.offset}
-                  onChange={(e) => cfg.setConfig('offset', Number(e.target.value))}
-                  className="studio-range"
-                />
-              </label>
-
-              <label className="block space-y-1.5">
-                <span className="flex justify-between text-xs font-medium text-foreground">
-                  <span>Gap</span>
-                  <span className="font-mono text-muted-foreground">{cfg.gap}px</span>
-                </span>
-                <input
-                  type="range"
-                  min={4}
-                  max={28}
-                  step={2}
-                  value={cfg.gap}
-                  onChange={(e) => cfg.setConfig('gap', Number(e.target.value))}
-                  className="studio-range"
-                />
-              </label>
+              <Slider
+                size="sm"
+                label="Visible max"
+                min={1}
+                max={8}
+                value={cfg.visibleToasts}
+                showValue
+                onValueChange={(v) => cfg.setConfig('visibleToasts', v)}
+              />
+              <Slider
+                size="sm"
+                label="Offset"
+                min={8}
+                max={48}
+                step={2}
+                value={cfg.offset}
+                showValue
+                formatValue={(v) => `${v}px`}
+                onValueChange={(v) => cfg.setConfig('offset', v)}
+              />
+              <Slider
+                size="sm"
+                label="Gap"
+                min={4}
+                max={28}
+                step={2}
+                value={cfg.gap}
+                showValue
+                formatValue={(v) => `${v}px`}
+                onValueChange={(v) => cfg.setConfig('gap', v)}
+              />
             </div>
 
-            {/* Feature switches */}
-            <div className="grid gap-2 sm:grid-cols-2">
-              <ToggleRow
+            <div className="grid gap-2.5 sm:grid-cols-2">
+              <Switch
+                size="sm"
                 label="Rich colors"
-                hint="Tinted variant backgrounds"
+                description="Tinted variant backgrounds"
                 checked={cfg.richColors}
-                onChange={(v) => cfg.setConfig('richColors', v)}
+                onCheckedChange={(v) => cfg.setConfig('richColors', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Deck stack (collapsed)"
-                hint="Fan out on hover or focus"
+                description="Fan out on hover or focus"
                 checked={!cfg.expand}
-                onChange={(v) => cfg.setConfig('expand', !v)}
+                onCheckedChange={(v) => cfg.setConfig('expand', !v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Invert surface"
-                hint="High-contrast flipped theme"
+                description="High-contrast flipped theme"
                 checked={cfg.invert}
-                onChange={(v) => cfg.setConfig('invert', v)}
+                onCheckedChange={(v) => cfg.setConfig('invert', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Progress bar"
-                hint="Accent-tinted countdown"
+                description="Accent-tinted countdown"
                 checked={cfg.showProgress}
-                onChange={(v) => cfg.setConfig('showProgress', v)}
+                onCheckedChange={(v) => cfg.setConfig('showProgress', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Close button"
-                hint="Manual dismiss control"
+                description="Manual dismiss control"
                 checked={cfg.showClose}
-                onChange={(v) => cfg.setConfig('showClose', v)}
+                onCheckedChange={(v) => cfg.setConfig('showClose', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Variant icons"
-                hint="Leading status glyphs"
+                description="Leading status glyphs"
                 checked={cfg.showIcon}
-                onChange={(v) => cfg.setConfig('showIcon', v)}
+                onCheckedChange={(v) => cfg.setConfig('showIcon', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Rounded corners"
-                hint="Uses --kut-radius"
+                description="Uses --kut-radius"
                 checked={cfg.rounded}
-                onChange={(v) => cfg.setConfig('rounded', v)}
+                onCheckedChange={(v) => cfg.setConfig('rounded', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Deduplicate"
-                hint="Refresh identical toasts"
+                description="Refresh identical toasts"
                 checked={cfg.dedupe}
-                onChange={(v) => cfg.setConfig('dedupe', v)}
+                onCheckedChange={(v) => cfg.setConfig('dedupe', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Dismissible"
-                hint="Swipe, Escape & close button"
+                description="Swipe, Escape & close button"
                 checked={cfg.dismissible}
-                onChange={(v) => cfg.setConfig('dismissible', v)}
+                onCheckedChange={(v) => cfg.setConfig('dismissible', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
-              <ToggleRow
+              <Switch
+                size="sm"
                 label="Pause on hover"
-                hint="Freezes timer & bar"
+                description="Freezes timer & bar"
                 checked={cfg.pauseOnHover}
-                onChange={(v) => cfg.setConfig('pauseOnHover', v)}
+                onCheckedChange={(v) => cfg.setConfig('pauseOnHover', v)}
+                wrapperClassName="rounded-lg border border-border/70 bg-background/70 px-3 py-2"
               />
             </div>
-          </div>
+          </Card>
 
-          {/* Right column: Fire triggers + Live code + History */}
           <div className="flex min-w-0 flex-col gap-5">
-            <div className="studio-card p-5">
+            <Card className="p-5">
               <div className="mb-3 flex items-center gap-2">
                 <Zap className="h-4 w-4 text-[var(--brand-fg)]" aria-hidden="true" />
                 <h3 className="text-sm font-semibold text-foreground">Quick-fire previews</h3>
@@ -460,20 +389,18 @@ ${formatted}
                 <Button variant="info" size="xs" onClick={() => toast.info('New release ready', { description: 'Version 1.3.0 is live.' })}>
                   Info
                 </Button>
-                <Button
-                  variant="primary"
-                  size="xs"
-                  onClick={fireBurst}
-                >
-                  <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                  Stack 4 toasts
+                <Button variant="primary" size="xs" onClick={fireBurst}>
+                  <Button.Icon>
+                    <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button.Icon>
+                  <Button.Text>Stack 4 toasts</Button.Text>
                 </Button>
                 <Button
                   variant="outline"
                   size="xs"
                   onClick={() =>
                     toast.custom(({ dismiss }) => (
-                      <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 shadow-lg">
+                      <Card className="flex flex-row items-center gap-3 p-3.5 shadow-lg">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-violet-500 to-fuchsia-500 text-xs font-bold text-white">
                           KT
                         </span>
@@ -481,52 +408,55 @@ ${formatted}
                           <p className="text-[13px] font-semibold text-foreground">Custom JSX toast</p>
                           <p className="truncate text-xs text-muted-foreground">Built with toast.custom().</p>
                         </div>
-                        <button
-                          type="button"
-                          onClick={dismiss}
-                          className="rounded-md border border-border px-2 py-1 text-[11px] font-medium text-foreground hover:bg-muted"
-                        >
+                        <Button size="xs" variant="outline" onClick={dismiss}>
                           OK
-                        </button>
-                      </div>
+                        </Button>
+                      </Card>
                     ))
                   }
                 >
-                  <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                  Custom JSX
+                  <Button.Icon>
+                    <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+                  </Button.Icon>
+                  <Button.Text>Custom JSX</Button.Text>
                 </Button>
               </div>
-            </div>
+            </Card>
 
             <CodeBlock code={generatedSnippet} language="tsx" filename="App.tsx" className="shadow-sm" />
 
-            {/* Live history inspector */}
-            <div className="studio-card flex flex-1 flex-col overflow-hidden">
+            <Card className="flex flex-1 flex-col overflow-hidden p-0">
               <div className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
                 <div className="flex items-center gap-2">
                   <Clock className="h-4 w-4 text-muted-foreground" aria-hidden="true" />
                   <h3 className="text-sm font-semibold text-foreground">History Inspector</h3>
-                  <Badge tone="neutral">{history.length}</Badge>
+                  <Badge variant="secondary" pill>{history.length}</Badge>
                 </div>
-                <button
-                  type="button"
-                  onClick={() => clearHistory()}
+                <Button
+                  variant="ghost"
+                  size="xs"
                   disabled={history.length === 0}
-                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:opacity-40"
+                  onClick={() => clearHistory()}
                 >
-                  <Trash2 className="h-3 w-3" aria-hidden="true" />
-                  Clear
-                </button>
+                  <Button.Icon>
+                    <Trash2 className="h-3 w-3" aria-hidden="true" />
+                  </Button.Icon>
+                  <Button.Text>Clear</Button.Text>
+                </Button>
               </div>
 
               {history.length === 0 ? (
-                <div className="flex flex-1 flex-col items-center justify-center px-4 py-8 text-center">
-                  <Bell className="mb-2 h-5 w-5 text-muted-foreground/60" aria-hidden="true" />
-                  <p className="text-xs font-medium text-foreground">No notifications yet</p>
-                  <p className="mt-0.5 text-[11.5px] text-muted-foreground">
-                    Trigger any toast to inspect <code className="font-mono">toast.getHistory()</code> live.
-                  </p>
-                </div>
+                <Empty className="py-6">
+                  <Empty.Header>
+                    <Empty.Media variant="icon">
+                      <Bell className="h-4 w-4" aria-hidden="true" />
+                    </Empty.Media>
+                    <Empty.Title className="text-xs">No notifications yet</Empty.Title>
+                    <Empty.Description className="text-xs">
+                      Trigger any toast to inspect <Code>toast.getHistory()</Code> live.
+                    </Empty.Description>
+                  </Empty.Header>
+                </Empty>
               ) : (
                 <ul className="max-h-52 divide-y divide-border/70 overflow-y-auto">
                   {history.slice(0, 8).map((entry) => (
@@ -540,14 +470,14 @@ ${formatted}
                           ? entry.title
                           : entry.variant}
                       </span>
-                      <span className="shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">
+                      <Badge variant="outline" size="sm" className="font-mono">
                         {entry.reason ?? 'active'}
-                      </span>
+                      </Badge>
                     </li>
                   ))}
                 </ul>
               )}
-            </div>
+            </Card>
           </div>
         </div>
       </div>

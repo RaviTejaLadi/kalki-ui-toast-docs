@@ -1,3 +1,4 @@
+import { ScrollToTop } from 'kalki-ui';
 import { TopBar } from '@/components/layout/TopBar';
 import { Footer } from '@/components/layout/Footer';
 import { HeroSection } from '@/components/hero/HeroSection';
@@ -24,6 +25,7 @@ function App() {
         <ApiReference />
       </main>
       <Footer />
+      <ScrollToTop threshold={360} variant="outline" size="md" aria-label="Scroll to top" />
     </div>
   );
 }

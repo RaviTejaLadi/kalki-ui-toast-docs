@@ -1,7 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import { Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
+import { Empty, Input, SectionHeader } from 'kalki-ui';
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import { PropTable, type PropRow } from './PropTable';
 
 const TOC = [
@@ -164,43 +164,44 @@ export function ApiReference() {
     [query]
   );
 
+  const totalMatches =
+    filtered.exports.length +
+    filtered.methods.length +
+    filtered.toaster.length +
+    filtered.options.length +
+    filtered.hook.length +
+    filtered.css.length;
+
   return (
     <section id="api" className="scroll-mt-16 py-16 sm:py-20">
       <div className="site-container">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-          <SectionHeader
-            eyebrow="API Reference"
-            title="Full surface, cleanly typed"
-            description="Complete reference for every component, helper method, hook field, option, and CSS custom property in kalki-ui-toast v1.3.0."
-            className="mb-8"
-          />
+        <div className="mb-8 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <SectionHeader variant="transparent" size="lg" className="max-w-2xl p-0">
+            <SectionHeader.Title className="section-title">
+              Full surface, cleanly typed
+            </SectionHeader.Title>
+            <SectionHeader.SubTitle className="mt-2 text-base text-muted-foreground">
+              Complete reference for every component, helper method, hook field, option, and CSS custom property in kalki-ui-toast v1.3.0.
+            </SectionHeader.SubTitle>
+          </SectionHeader>
 
-          <div className="relative mb-8 w-full sm:w-72">
-            <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
-            <input
+          <div className="w-full sm:w-72">
+            <Input
               type="text"
               role="searchbox"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter props, methods, vars…"
               aria-label="Filter API reference"
-              className="w-full rounded-xl border border-border bg-card py-2 pl-9 pr-9 text-sm text-foreground placeholder:text-muted-foreground focus:border-[var(--brand)] focus:outline-none focus:ring-2 focus:ring-[var(--brand)]/20"
+              leftElement={<Search className="h-4 w-4 text-muted-foreground" aria-hidden="true" />}
+              clearable
+              onClear={() => setQuery('')}
+              className="!pl-9 !pr-9"
             />
-            {query && (
-              <button
-                type="button"
-                onClick={() => setQuery('')}
-                aria-label="Clear filter"
-                className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded p-0.5 text-muted-foreground hover:text-foreground"
-              >
-                <X className="h-3.5 w-3.5" aria-hidden="true" />
-              </button>
-            )}
           </div>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-[200px_minmax(0,1fr)]">
-          {/* Sticky TOC */}
           <nav aria-label="API sections" className="hidden lg:sticky lg:top-24 lg:block lg:self-start">
             <p className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
               On this page
@@ -219,7 +220,6 @@ export function ApiReference() {
             </ul>
           </nav>
 
-          {/* Tables */}
           <div className="min-w-0 space-y-12">
             {(!query || filtered.exports.length > 0) && (
               <ApiBlock id="api-exports" title="Exports" description="Import runtime helpers and TypeScript types directly from kalki-ui-toast.">
@@ -272,17 +272,19 @@ export function ApiReference() {
               </ApiBlock>
             )}
 
-            {query &&
-              filtered.exports.length === 0 &&
-              filtered.methods.length === 0 &&
-              filtered.toaster.length === 0 &&
-              filtered.options.length === 0 &&
-              filtered.hook.length === 0 &&
-              filtered.css.length === 0 && (
-                <div className="rounded-xl border border-dashed border-border px-6 py-10 text-center text-sm text-muted-foreground">
-                  No API entries match &ldquo;{query}&rdquo;.
-                </div>
-              )}
+            {query && totalMatches === 0 && (
+              <Empty className="rounded-xl border border-dashed border-border py-12">
+                <Empty.Header>
+                  <Empty.Media variant="icon">
+                    <Search className="h-4 w-4" aria-hidden="true" />
+                  </Empty.Media>
+                  <Empty.Title>No matching API entries</Empty.Title>
+                  <Empty.Description>
+                    Nothing matched &ldquo;{query}&rdquo;. Try searching for position, richColors, promise, or --kut.
+                  </Empty.Description>
+                </Empty.Header>
+              </Empty>
+            )}
           </div>
         </div>
       </div>

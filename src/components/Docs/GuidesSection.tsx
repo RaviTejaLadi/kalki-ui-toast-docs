@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import {
   Accessibility,
   ArrowRightLeft,
@@ -8,28 +8,8 @@ import {
   Palette,
   Sparkles,
 } from 'lucide-react';
+import { Card, Code, Kbd, SectionHeader, Tab, Tabs } from 'kalki-ui';
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { SectionHeader } from '@/components/ui/SectionHeader';
-import { cn } from '@/lib/utils';
-
-type GuideId =
-  | 'quickstart'
-  | 'promises'
-  | 'custom'
-  | 'theming'
-  | 'a11y'
-  | 'hook'
-  | 'migration';
-
-const GUIDES: Array<{ id: GuideId; label: string; icon: typeof Package }> = [
-  { id: 'quickstart', label: 'Quick Start & Next.js', icon: Package },
-  { id: 'promises', label: 'Promises & Updates', icon: Loader },
-  { id: 'custom', label: 'Custom Headless UI', icon: Sparkles },
-  { id: 'theming', label: 'Theming & CSS Scoping', icon: Palette },
-  { id: 'a11y', label: 'Accessibility & Keys', icon: Accessibility },
-  { id: 'hook', label: 'Hook & History', icon: Code2 },
-  { id: 'migration', label: 'Migration & Compat', icon: ArrowRightLeft },
-];
 
 function GuideBlock({
   title,
@@ -52,81 +32,22 @@ function GuideBlock({
 }
 
 export function GuidesSection() {
-  const [active, setActive] = useState<GuideId>('quickstart');
-
-  const onTabKeyDown = (event: React.KeyboardEvent, idx: number) => {
-    let nextIdx = idx;
-    if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-      nextIdx = (idx + 1) % GUIDES.length;
-    } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-      nextIdx = (idx - 1 + GUIDES.length) % GUIDES.length;
-    } else if (event.key === 'Home') {
-      nextIdx = 0;
-    } else if (event.key === 'End') {
-      nextIdx = GUIDES.length - 1;
-    } else {
-      return;
-    }
-    event.preventDefault();
-    const next = GUIDES[nextIdx];
-    setActive(next.id);
-    document.getElementById(`guide-tab-${next.id}`)?.focus();
-  };
-
   return (
     <section id="guides" className="band-subtle scroll-mt-16 py-16 sm:py-20">
       <div className="site-container relative">
-        <SectionHeader
-          eyebrow="Guides & Recipes"
-          title="Built for real-world React apps"
-          description="Copy-paste workflows covering Vite, Next.js App Router, async mutations, headless JSX, scoped theming, and WCAG accessibility."
-        />
+        <SectionHeader variant="transparent" size="lg" className="mb-10 max-w-2xl p-0">
+          <SectionHeader.Title className="section-title">
+            Built for real-world React apps
+          </SectionHeader.Title>
+          <SectionHeader.SubTitle className="mt-2 text-base text-muted-foreground">
+            Copy-paste workflows covering Vite, Next.js App Router, async mutations, headless JSX, scoped theming, and WCAG accessibility.
+          </SectionHeader.SubTitle>
+        </SectionHeader>
 
-        <div className="grid gap-6 lg:grid-cols-[240px_minmax(0,1fr)]">
-          {/* Tablist */}
-          <div
-            role="tablist"
-            aria-label="Documentation guides"
-            className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 lg:sticky lg:top-20 lg:flex-col lg:self-start lg:overflow-visible lg:pb-0"
-          >
-            {GUIDES.map(({ id, label, icon: Icon }, idx) => {
-              const selected = active === id;
-              return (
-                <button
-                  key={id}
-                  id={`guide-tab-${id}`}
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  tabIndex={selected ? 0 : -1}
-                  onClick={() => setActive(id)}
-                  onKeyDown={(e) => onTabKeyDown(e, idx)}
-                  className={cn(
-                    'guide-tab flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-left text-[13.5px] font-medium transition-colors',
-                    selected
-                      ? 'bg-card text-foreground shadow-sm ring-1 ring-border'
-                      : 'text-muted-foreground hover:bg-card/60 hover:text-foreground'
-                  )}
-                >
-                  <Icon
-                    className={cn('h-4 w-4 shrink-0', selected ? 'text-[var(--brand-fg)]' : 'text-muted-foreground')}
-                    aria-hidden="true"
-                  />
-                  <span>{label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Active panel */}
-          <div
-            role="tabpanel"
-            aria-labelledby={`guide-tab-${active}`}
-            tabIndex={0}
-            className="studio-card min-w-0 p-5 sm:p-8"
-          >
-            {active === 'quickstart' && (
-              <div className="space-y-8">
+        <Card className="p-4 sm:p-6">
+          <Tabs size="md" aria-label="Documentation guides">
+            <Tab label="Quick Start" value="quickstart" leftIcon={<Package className="h-4 w-4" />}>
+              <div className="space-y-8 pt-4">
                 <GuideBlock
                   title="1. Install the package"
                   description="Works with React 18 and 19. Scoped CSS ships inside the bundle and auto-imports — no separate stylesheet step required."
@@ -165,7 +86,6 @@ export function App() {
   );
 }
 
-// Anywhere in your app — even outside React:
 export function onSave() {
   toast.success("Changes saved");
 }`}
@@ -198,10 +118,10 @@ export default function RootLayout({
                   />
                 </GuideBlock>
               </div>
-            )}
+            </Tab>
 
-            {active === 'promises' && (
-              <div className="space-y-8">
+            <Tab label="Promises" value="promises" leftIcon={<Loader className="h-4 w-4" />}>
+              <div className="space-y-8 pt-4">
                 <GuideBlock
                   title="Automatic promise lifecycle"
                   description="toast.promise() keeps the loading toast sticky even if options.duration is set, replaces the spinner automatically on settle, invokes finally(), and returns the original promise."
@@ -260,10 +180,10 @@ try {
                   />
                 </GuideBlock>
               </div>
-            )}
+            </Tab>
 
-            {active === 'custom' && (
-              <div className="space-y-8">
+            <Tab label="Custom JSX" value="custom" leftIcon={<Sparkles className="h-4 w-4" />}>
+              <div className="space-y-8 pt-4">
                 <GuideBlock
                   title="Build arbitrary headless notification UIs"
                   description="toast.custom() skips default card chrome (unstyled: true by default) while keeping animations, swipe-to-dismiss, timers, pause-on-hover, keyboard Escape, and stack positioning intact."
@@ -271,56 +191,32 @@ try {
                   <CodeBlock
                     language="tsx"
                     filename="ChatToast.tsx"
-                    code={`import { toast } from "kalki-ui-toast";
+                    code={`import { Card, Button } from "kalki-ui";
+import { toast } from "kalki-ui-toast";
 
 toast.custom(
-  ({ id, visible, dismiss }) => (
-    <div
-      data-open={visible}
-      className="flex items-center gap-3 rounded-xl border bg-white p-3.5 shadow-lg dark:bg-zinc-900"
-    >
-      <img src="/alex.png" alt="Alex" className="h-9 w-9 rounded-full" />
+  ({ visible, dismiss }) => (
+    <Card data-open={visible} className="flex items-center gap-3 p-3.5 shadow-lg">
       <div className="min-w-0 flex-1">
         <p className="text-sm font-semibold">Alex Kim</p>
-        <p className="truncate text-xs text-zinc-500">
+        <p className="truncate text-xs text-muted-foreground">
           Approved your pull request!
         </p>
       </div>
-      <button
-        type="button"
-        onClick={dismiss}
-        className="rounded-md bg-zinc-900 px-2.5 py-1 text-xs text-white"
-      >
+      <Button size="xs" variant="primary" onClick={dismiss}>
         Dismiss
-      </button>
-    </div>
+      </Button>
+    </Card>
   ),
   { position: "bottom-right", duration: 6000 }
 );`}
                   />
                 </GuideBlock>
-
-                <GuideBlock
-                  title="Unstyled mode globally"
-                  description="Want total control with Tailwind CSS across every toast? Set unstyled on <Toaster /> or per toast."
-                >
-                  <CodeBlock
-                    language="tsx"
-                    filename="tailwind-toasts.tsx"
-                    code={`<Toaster
-  unstyled
-  toastOptions={{
-    className:
-      "flex items-center gap-3 rounded-lg border border-zinc-200 bg-white px-4 py-3 shadow-md dark:border-zinc-800 dark:bg-zinc-950",
-  }}
-/>`}
-                  />
-                </GuideBlock>
               </div>
-            )}
+            </Tab>
 
-            {active === 'theming' && (
-              <div className="space-y-8">
+            <Tab label="Theming" value="theming" leftIcon={<Palette className="h-4 w-4" />}>
+              <div className="space-y-8 pt-4">
                 <GuideBlock
                   title="Strictly scoped CSS under .kalki-ui-toast"
                   description="Library CSS never includes global resets or unprefixed utility classes. Override any --kut-* custom property inside .kalki-ui-toast to match your brand."
@@ -352,58 +248,45 @@ toast.custom(
 
                 <GuideBlock
                   title="Explicit CSS import fallback"
-                  description="Styles import automatically via package sideEffects. If your bundler strips side-effect imports, import the stylesheet explicitly."
+                  description="If your bundler strips side-effect imports, import the stylesheet explicitly."
                 >
-                  <CodeBlock
-                    language="tsx"
-                    filename="main.tsx"
-                    code={`import "kalki-ui-toast/style.css";`}
-                  />
+                  <CodeBlock language="tsx" filename="main.tsx" code={`import "kalki-ui-toast/style.css";`} />
                 </GuideBlock>
               </div>
-            )}
+            </Tab>
 
-            {active === 'a11y' && (
-              <div className="space-y-6">
-                <GuideBlock
-                  title="Accessible by default"
-                  description="Every interaction is designed for screen readers, keyboard navigation, touch devices, and reduced-motion preferences."
-                >
-                  <ul className="space-y-3 rounded-xl border border-border bg-muted/35 p-5 text-sm leading-relaxed text-muted-foreground">
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Consistent landmark:</strong> Renders <code className="font-mono text-xs">&lt;section role="region" aria-label="Notifications"&gt;</code> so assistive tech can always locate it.</span>
-                    </li>
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Single announcement:</strong> Uses progressive <code className="font-mono text-xs">ariaNotify()</code> with a dedicated polite/assertive live-region fallback so visible text is announced once — never reading control labels or double-speaking.</span>
-                    </li>
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Keyboard workflow:</strong> Press <code className="font-mono text-xs">Alt+T</code> (configurable via <code className="font-mono text-xs">hotkey</code>) to jump into notifications, <code className="font-mono text-xs">Tab</code> through controls, and <code className="font-mono text-xs">Escape</code> to dismiss.</span>
-                    </li>
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Focus restoration:</strong> Manually dismissing a focused toast shifts focus to the next remaining toast or returns focus to the element you came from.</span>
-                    </li>
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Smart timers:</strong> Auto-dismiss pauses during pointer hover, keyboard focus inside a toast, pointer drag, and browser window blur.</span>
-                    </li>
-                    <li className="flex gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
-                      <span><strong className="text-foreground">Reduced motion &amp; Forced Colors:</strong> Motion opts in via <code className="font-mono text-xs">prefers-reduced-motion: no-preference</code> so toasts never risk getting stuck invisible. High-contrast borders and progress indicators adapt automatically under <code className="font-mono text-xs">forced-colors: active</code>.</span>
-                    </li>
-                  </ul>
-                </GuideBlock>
+            <Tab label="Accessibility" value="a11y" leftIcon={<Accessibility className="h-4 w-4" />}>
+              <div className="pt-4">
+                <ul className="space-y-3 rounded-xl border border-border bg-muted/35 p-5 text-sm leading-relaxed text-muted-foreground">
+                  <li className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span><strong className="text-foreground">Consistent landmark:</strong> Renders <Code>role=&quot;region&quot; aria-label=&quot;Notifications&quot;</Code> so assistive tech can always locate it.</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span><strong className="text-foreground">Single announcement:</strong> Progressive <Code>ariaNotify()</Code> with a single-channel live-region fallback announces visible text once.</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span><strong className="text-foreground">Keyboard workflow:</strong> Press <Kbd size="xs">Alt</Kbd> + <Kbd size="xs">T</Kbd> to focus notifications, <Kbd size="xs">Tab</Kbd> through controls, and <Kbd size="xs">Escape</Kbd> to dismiss.</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span><strong className="text-foreground">Focus restoration &amp; smart pause:</strong> Auto-dismiss pauses on hover, keyboard focus, drag, and window blur. Dismissing a focused toast restores prior focus.</span>
+                  </li>
+                  <li className="flex gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--brand)]" aria-hidden="true" />
+                    <span><strong className="text-foreground">Reduced motion &amp; Forced Colors:</strong> Motion opts in via <Code>prefers-reduced-motion: no-preference</Code> and adapts under <Code>forced-colors: active</Code>.</span>
+                  </li>
+                </ul>
               </div>
-            )}
+            </Tab>
 
-            {active === 'hook' && (
-              <div className="space-y-8">
+            <Tab label="Hook & History" value="hook" leftIcon={<Code2 className="h-4 w-4" />}>
+              <div className="pt-4">
                 <GuideBlock
                   title="Reactive queue & notification history"
-                  description="useToast() subscribes via React's useSyncExternalStore for tear-free updates and exposes both active toasts and dismissal history (default cap: 50 entries)."
+                  description="useToast() subscribes via React's useSyncExternalStore and exposes both active toasts and dismissal history."
                 >
                   <CodeBlock
                     language="tsx"
@@ -431,13 +314,13 @@ export function NotificationBell() {
                   />
                 </GuideBlock>
               </div>
-            )}
+            </Tab>
 
-            {active === 'migration' && (
-              <div className="space-y-8">
+            <Tab label="Migration" value="migration" leftIcon={<ArrowRightLeft className="h-4 w-4" />}>
+              <div className="pt-4">
                 <GuideBlock
                   title="Backward compatible with legacy Provider API"
-                  description="Existing apps using <ToastProvider>, <ToastContainer>, addToast({ message, autoClose }), and removeToast() continue to work unchanged."
+                  description="Existing apps using ToastProvider, ToastContainer, addToast({ message, autoClose }), and removeToast() continue to work unchanged."
                 >
                   <CodeBlock
                     language="tsx"
@@ -458,9 +341,9 @@ toast.success("Saved!");`}
                   />
                 </GuideBlock>
               </div>
-            )}
-          </div>
-        </div>
+            </Tab>
+          </Tabs>
+        </Card>
       </div>
     </section>
   );

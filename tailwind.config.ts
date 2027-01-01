@@ -3,22 +3,10 @@ module.exports = {
   content: ['./src/**/*.{js,ts,jsx,tsx}'],
   darkMode: 'class',
   theme: {
-    container: {
-      center: true,
-      padding: '1.5rem',
-      screens: {
-        xs: '475px',
-        sm: '640px',
-        md: '768px',
-        lg: '1024px',
-        xl: '1280px',
-        '2xl': '1536px',
-      },
-    },
     extend: {
       fontFamily: {
         sans: ['var(--font-ui)', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
-        mono: ['var(--font-mono)', 'IBM Plex Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border) / <alpha-value>)',
@@ -54,14 +42,6 @@ module.exports = {
           DEFAULT: 'var(--help)',
           foreground: 'var(--help-foreground)',
         },
-        light: {
-          DEFAULT: 'var(--light)',
-          foreground: 'var(--light-foreground)',
-        },
-        dark: {
-          DEFAULT: 'var(--dark)',
-          foreground: 'var(--dark-foreground)',
-        },
         muted: {
           DEFAULT: 'hsl(var(--muted) / <alpha-value>)',
           foreground: 'hsl(var(--muted-foreground) / <alpha-value>)',
@@ -78,23 +58,13 @@ module.exports = {
           DEFAULT: 'hsl(var(--card) / <alpha-value>)',
           foreground: 'hsl(var(--card-foreground) / <alpha-value>)',
         },
-        'hero-glow': 'hsl(var(--hero-glow) / <alpha-value>)',
       },
       borderRadius: {
         lg: 'var(--radius)',
         md: 'calc(var(--radius) - 2px)',
         sm: 'calc(var(--radius) - 4px)',
       },
-      keyframes: {
-        shine: {
-          '0%': { 'background-position': '100%' },
-          '100%': { 'background-position': '-100%' },
-        },
-      },
-      animation: {
-        shine: 'shine 5s linear infinite',
-      },
     },
   },
-  plugins: [require('tailwindcss-animate')],
+  plugins: [],
 };

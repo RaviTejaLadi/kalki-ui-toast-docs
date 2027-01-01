@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { Code, Table, TableBody, TableCell, TableHead, TableRow } from 'kalki-ui';
 
 export interface PropRow {
   name: string;
@@ -16,50 +17,45 @@ export function PropTable({
   rows: PropRow[];
   nameHeader?: string;
 }) {
-  if (rows.length === 0) {
-    return (
-      <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
-        No matching entries for your filter.
-      </div>
-    );
-  }
+  if (rows.length === 0) return null;
 
   return (
     <div
-      className="api-table-wrap"
+      className="overflow-x-auto rounded-xl border border-border bg-card"
       tabIndex={0}
       role="region"
       aria-label={caption}
     >
-      <table className="api-table">
-        <caption className="sr-only">{caption}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{nameHeader}</th>
-            <th scope="col">Type</th>
-            <th scope="col">Default</th>
-            <th scope="col">Description</th>
-          </tr>
-        </thead>
-        <tbody>
+      <Table aria-label={caption}>
+        <TableHead>
+          <TableRow>
+            <TableCell isHeader scope="col">{nameHeader}</TableCell>
+            <TableCell isHeader scope="col">Type</TableCell>
+            <TableCell isHeader scope="col">Default</TableCell>
+            <TableCell isHeader scope="col">Description</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
           {rows.map((row) => (
-            <tr key={row.name}>
-              <th scope="row">{row.name}</th>
-              <td data-label="Type">
-                <code className="inline-block max-w-[16rem] whitespace-pre-wrap break-words rounded-md bg-[var(--brand-soft)] px-1.5 py-0.5 font-mono text-[11.5px] text-[var(--brand-fg)]">
+            <TableRow key={row.name}>
+              <TableCell isHeader scope="row" className="whitespace-nowrap font-mono text-[13px] font-semibold">
+                {row.name}
+              </TableCell>
+              <TableCell>
+                <Code variant="primary" size="sm" className="whitespace-normal break-words">
                   {row.type}
-                </code>
-              </td>
-              <td data-label="Default" className="font-mono text-[12px] text-muted-foreground">
+                </Code>
+              </TableCell>
+              <TableCell className="whitespace-nowrap font-mono text-[12px] text-muted-foreground">
                 {row.default ?? '—'}
-              </td>
-              <td data-label="Description" className="leading-relaxed text-muted-foreground">
+              </TableCell>
+              <TableCell className="leading-relaxed text-muted-foreground">
                 {row.description}
-              </td>
-            </tr>
+              </TableCell>
+            </TableRow>
           ))}
-        </tbody>
-      </table>
+        </TableBody>
+      </Table>
     </div>
   );
 }

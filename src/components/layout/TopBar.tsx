@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Github, Menu, Moon, Sun, X } from 'lucide-react';
+import { Github, Moon, Sun } from 'lucide-react';
+import { ActionIcon, Badge, Burger, Link, LinkButton } from 'kalki-ui';
 import { Logo } from './Logo';
 import { useTheme } from '@/components/context/ThemeContext';
 import { cn } from '@/lib/utils';
@@ -35,8 +36,7 @@ export function TopBar() {
       for (const item of NAV_ITEMS) {
         const el = document.querySelector(item.href);
         if (!el) continue;
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= scrollMarker) {
+        if (el.getBoundingClientRect().top <= scrollMarker) {
           current = item.href;
         }
       }
@@ -63,18 +63,20 @@ export function TopBar() {
       )}
     >
       <div className="site-container flex h-16 items-center gap-4">
-        <a href="#top" className="shrink-0 rounded-lg" aria-label="Kalki UI Toast home">
+        <Link to="#top" className="shrink-0 no-underline" aria-label="Kalki UI Toast home">
           <Logo />
-        </a>
+        </Link>
 
-        <a
-          href={NPM_URL}
+        <Link
+          to={NPM_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="hidden rounded-full border border-border bg-muted/60 px-2 py-0.5 font-mono text-[11px] font-medium text-muted-foreground transition-colors hover:border-[var(--brand-border)] hover:text-foreground sm:inline-flex"
+          className="hidden no-underline sm:inline-flex"
         >
-          v1.3.0
-        </a>
+          <Badge variant="outline" size="sm" pill className="font-mono">
+            v1.3.0
+          </Badge>
+        </Link>
 
         <nav aria-label="Primary" className="ml-4 hidden items-center gap-1 md:flex">
           {NAV_ITEMS.map(({ label, href }) => {
@@ -97,38 +99,39 @@ export function TopBar() {
           })}
         </nav>
 
-        <div className="ml-auto flex items-center gap-1.5">
-          <button
-            type="button"
+        <div className="ml-auto flex items-center gap-2">
+          <ActionIcon
+            variant="subtle"
+            size="md"
             onClick={toggleTheme}
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             aria-pressed={isDark}
-            className="inline-flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-lg border border-transparent text-muted-foreground transition-colors hover:border-border hover:bg-muted hover:text-foreground"
           >
             {isDark ? <Sun className="h-[17px] w-[17px]" aria-hidden="true" /> : <Moon className="h-[17px] w-[17px]" aria-hidden="true" />}
-          </button>
+          </ActionIcon>
 
-          <a
-            href={GITHUB_URL}
+          <LinkButton
+            to={GITHUB_URL}
             target="_blank"
-            rel="noopener noreferrer"
+            variant="outline"
+            size="sm"
             aria-label="Kalki UI Toast on GitHub"
-            className="inline-flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center gap-2 rounded-lg border border-border bg-card px-2.5 text-[13px] font-medium text-foreground transition-colors hover:bg-muted"
           >
-            <Github className="h-[16px] w-[16px]" aria-hidden="true" />
-            <span className="hidden sm:inline">GitHub</span>
-          </a>
+            <LinkButton.Icon>
+              <Github className="h-4 w-4" aria-hidden="true" />
+            </LinkButton.Icon>
+            <LinkButton.Text className="hidden sm:inline">GitHub</LinkButton.Text>
+          </LinkButton>
 
-          <button
-            type="button"
-            onClick={() => setMenuOpen((prev) => !prev)}
-            aria-expanded={menuOpen}
-            aria-controls="mobile-nav-drawer"
-            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex min-h-[2.25rem] min-w-[2.25rem] items-center justify-center rounded-lg border border-border bg-card text-foreground md:hidden"
-          >
-            {menuOpen ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}
-          </button>
+          <div className="md:hidden">
+            <Burger
+              opened={menuOpen}
+              size="sm"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-controls="mobile-nav-drawer"
+            />
+          </div>
         </div>
       </div>
 

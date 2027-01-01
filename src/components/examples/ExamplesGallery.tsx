@@ -6,6 +6,7 @@ import {
   Keyboard,
   Layers,
   Loader,
+  MessageSquare,
   MousePointerClick,
   Palette,
   ShieldAlert,
@@ -13,13 +14,18 @@ import {
   Timer,
   Undo2,
   UploadCloud,
-  MessageSquare,
 } from 'lucide-react';
+import {
+  Badge,
+  Button,
+  Card,
+  Code,
+  Progress,
+  SectionHeader,
+  ThemeIcon,
+} from 'kalki-ui';
 import { toast, useToast, type ToastVariant } from 'kalki-ui-toast';
-import { Button } from '@/components/ui/Button';
-import { Badge } from '@/components/ui/Badge';
 import { CodeBlock } from '@/components/ui/CodeBlock';
-import { SectionHeader } from '@/components/ui/SectionHeader';
 import { cn } from '@/lib/utils';
 
 const ALL_VARIANTS: Array<{ value: ToastVariant; label: string; dot: string; fn: () => string }> = [
@@ -50,7 +56,6 @@ function ExampleTile({
   badge,
   code,
   children,
-  className,
 }: {
   icon: ReactNode;
   title: string;
@@ -58,48 +63,49 @@ function ExampleTile({
   badge?: ReactNode;
   code: string;
   children: ReactNode;
-  className?: string;
 }) {
   const [showCode, setShowCode] = useState(false);
 
   return (
-    <article className={cn('studio-card flex min-w-0 flex-col overflow-hidden', className)}>
-      <div className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
+    <Card className="flex min-w-0 flex-col overflow-hidden p-0">
+      <Card.Content className="flex flex-1 flex-col gap-4 p-5 sm:p-6">
         <div className="flex items-start gap-3">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-fg)]">
+          <ThemeIcon variant="light" color="primary" size="md" radius="lg" className="shrink-0">
             {icon}
-          </span>
+          </ThemeIcon>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-[15px] font-semibold tracking-tight text-foreground">{title}</h3>
+              <Card.Title className="text-[15px] font-semibold tracking-tight">{title}</Card.Title>
               {badge}
             </div>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">{description}</p>
+            <Card.Description className="mt-1 text-sm leading-relaxed">{description}</Card.Description>
           </div>
         </div>
 
         <div className="mt-auto flex flex-wrap gap-2 pt-1">{children}</div>
-      </div>
+      </Card.Content>
 
-      <div className="flex items-center justify-between border-t border-border/80 bg-muted/35 px-4 py-2">
+      <Card.Footer className="flex items-center justify-between border-t border-border/80 bg-muted/35 px-4 py-2">
         <span className="font-mono text-[11px] text-muted-foreground">Live preview</span>
-        <button
-          type="button"
-          onClick={() => setShowCode((v) => !v)}
+        <Button
+          variant="ghost"
+          size="xs"
           aria-expanded={showCode}
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+          onClick={() => setShowCode((v) => !v)}
         >
-          <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
-          {showCode ? 'Hide code' : 'View code'}
-        </button>
-      </div>
+          <Button.Icon>
+            <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+          </Button.Icon>
+          <Button.Text>{showCode ? 'Hide code' : 'View code'}</Button.Text>
+        </Button>
+      </Card.Footer>
 
       {showCode && (
         <div className="border-t border-border/80 p-3">
           <CodeBlock code={code} language="tsx" />
         </div>
       )}
-    </article>
+    </Card>
   );
 }
 
@@ -111,7 +117,7 @@ function HookCard() {
       icon={<Code2 className="h-4 w-4" />}
       title="useToast() hook"
       description="Subscribe to the live queue and history from any component without needing ToastProvider."
-      badge={<Badge tone="brand">{toasts.length} / {history.length}</Badge>}
+      badge={<Badge variant="primary" pill>{toasts.length} / {history.length}</Badge>}
       code={`const { toasts, history, addToast, dismissAll } = useToast();
 
 addToast({
@@ -165,29 +171,33 @@ export function ExamplesGallery() {
   return (
     <section id="examples" className="scroll-mt-16 py-16 sm:py-20">
       <div className="site-container">
-        <SectionHeader
-          eyebrow="Examples Gallery"
-          title="Every pattern, ready to copy"
-          description="Click any action to fire a real notification, then toggle View code for the exact TypeScript snippet."
-        />
+        <SectionHeader variant="transparent" size="lg" className="mb-10 max-w-2xl p-0">
+          <SectionHeader.Title className="section-title">
+            Every pattern, ready to copy
+          </SectionHeader.Title>
+          <SectionHeader.SubTitle className="mt-2 text-base text-muted-foreground">
+            Click any action to fire a real notification, then toggle View code for the exact TypeScript snippet.
+          </SectionHeader.SubTitle>
+        </SectionHeader>
 
-        {/* Wide Variants Showcase */}
-        <div className="studio-card mb-5 p-5 sm:p-6">
+        <Card className="mb-5 p-5 sm:p-6">
           <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--brand-soft)] text-[var(--brand-fg)]">
+              <ThemeIcon variant="light" color="primary" size="md" radius="lg" className="shrink-0">
                 <Layers className="h-4 w-4" aria-hidden="true" />
-              </span>
+              </ThemeIcon>
               <div>
                 <h3 className="text-[15px] font-semibold text-foreground">All 10 built-in variants</h3>
                 <p className="mt-0.5 text-sm text-muted-foreground">
-                  Every variant now has its own first-class helper including <code className="font-mono text-xs text-foreground">toast.light()</code> and <code className="font-mono text-xs text-foreground">toast.dark()</code>.
+                  Every variant now has its own helper including <Code>toast.light()</Code> and <Code>toast.dark()</Code>.
                 </p>
               </div>
             </div>
             <Button variant="primary" size="sm" onClick={handleBomb}>
-              <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-              Toast bomb (all 10)
+              <Button.Icon>
+                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button.Icon>
+              <Button.Text>Toast bomb (all 10)</Button.Text>
             </Button>
           </div>
 
@@ -209,9 +219,8 @@ export function ExamplesGallery() {
               </button>
             ))}
           </div>
-        </div>
+        </Card>
 
-        {/* Example cards grid */}
         <div className="grid items-start gap-5 md:grid-cols-2">
           <ExampleTile
             icon={<MousePointerClick className="h-4 w-4" />}
@@ -260,7 +269,7 @@ export function ExamplesGallery() {
               size="xs"
               onClick={() =>
                 toast.info('Update ready', {
-                  description: 'Click Refresh stays open until dismissed.',
+                  description: 'Click Ping stays open until dismissed.',
                   action: {
                     label: 'Ping',
                     preventDismiss: true,
@@ -277,7 +286,7 @@ export function ExamplesGallery() {
             icon={<Loader className="h-4 w-4" />}
             title="Promises & updates"
             description="Loading stays sticky even if duration is set, then automatically swaps the spinner for the result icon."
-            badge={<Badge tone="emerald">Fixed in 1.3</Badge>}
+            badge={<Badge variant="success" pill>Fixed in 1.3</Badge>}
             code={`toast.promise(saveFile(), {
   loading: "Uploading report…",
   success: (data) => ({
@@ -346,17 +355,18 @@ export function ExamplesGallery() {
             icon={<Sparkles className="h-4 w-4" />}
             title="Custom headless JSX"
             description="Render completely custom cards with toast.custom({ id, visible, dismiss }) — zero default chrome."
-            badge={<Badge tone="sky">New</Badge>}
+            badge={<Badge variant="info" pill>New</Badge>}
             code={`toast.custom(({ dismiss }) => (
-  <div className="flex items-center gap-3
-    rounded-xl border bg-card p-3.5 shadow-lg">
+  <Card className="flex items-center gap-3 p-3.5">
     <Avatar />
     <div className="flex-1">
       <strong>Maya</strong>
       <p>Shipped the v1.3 docs!</p>
     </div>
-    <button onClick={dismiss}>Reply</button>
-  </div>
+    <Button size="xs" onClick={dismiss}>
+      Reply
+    </Button>
+  </Card>
 ));`}
           >
             <Button
@@ -365,7 +375,7 @@ export function ExamplesGallery() {
               onClick={() =>
                 toast.custom(
                   ({ dismiss }) => (
-                    <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3.5 shadow-lg">
+                    <Card className="flex flex-row items-center gap-3 p-3.5 shadow-lg">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-500 text-xs font-bold text-white">
                         MP
                       </span>
@@ -373,24 +383,26 @@ export function ExamplesGallery() {
                         <p className="text-[13px] font-semibold text-foreground">Maya Patel</p>
                         <p className="truncate text-xs text-muted-foreground">Just shipped the v1.3 docs revamp!</p>
                       </div>
-                      <button
-                        type="button"
+                      <Button
+                        size="xs"
+                        variant="primary"
                         onClick={() => {
                           toast.info('Opening chat thread…');
                           dismiss();
                         }}
-                        className="rounded-lg bg-[var(--brand)] px-2.5 py-1 text-[11px] font-semibold text-white hover:opacity-90"
                       >
                         Reply
-                      </button>
-                    </div>
+                      </Button>
+                    </Card>
                   ),
                   { duration: 6000 }
                 )
               }
             >
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              Chat message
+              <Button.Icon>
+                <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button.Icon>
+              <Button.Text>Chat message</Button.Text>
             </Button>
             <Button
               variant="outline"
@@ -398,28 +410,28 @@ export function ExamplesGallery() {
               onClick={() =>
                 toast.custom(
                   ({ dismiss }) => (
-                    <div className="rounded-xl border border-border bg-card p-3.5 shadow-lg">
+                    <Card className="space-y-2.5 p-3.5 shadow-lg">
                       <div className="flex items-center gap-2.5">
                         <UploadCloud className="h-4 w-4 text-[var(--brand-fg)]" aria-hidden="true" />
                         <span className="flex-1 text-[13px] font-semibold text-foreground">Uploading bundle.zip</span>
                         <span className="font-mono text-[11px] text-muted-foreground">78%</span>
                       </div>
-                      <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-muted">
-                        <div className="h-full w-[78%] rounded-full bg-[var(--brand)]" />
-                      </div>
-                      <div className="mt-2 flex justify-end">
-                        <button type="button" onClick={dismiss} className="text-[11px] font-medium text-muted-foreground hover:text-foreground">
+                      <Progress value={78} size="sm" color="primary" label="Upload progress" />
+                      <div className="flex justify-end">
+                        <Button size="xs" variant="ghost" onClick={dismiss}>
                           Hide
-                        </button>
+                        </Button>
                       </div>
-                    </div>
+                    </Card>
                   ),
                   { duration: 5000 }
                 )
               }
             >
-              <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
-              Upload card
+              <Button.Icon>
+                <UploadCloud className="h-3.5 w-3.5" aria-hidden="true" />
+              </Button.Icon>
+              <Button.Text>Upload card</Button.Text>
             </Button>
           </ExampleTile>
 
@@ -427,7 +439,7 @@ export function ExamplesGallery() {
             icon={<Compass className="h-4 w-4" />}
             title="Per-toast position & rich styles"
             description="Route a single urgent alert to top-center, toggle richColors, or invert surface contrast per toast."
-            badge={<Badge tone="sky">New</Badge>}
+            badge={<Badge variant="info" pill>New</Badge>}
             code={`toast.error("Connection lost", {
   position: "top-center",
   richColors: true,
