@@ -1,4 +1,4 @@
-import { ReactNode } from 'react';
+import type { ReactNode } from 'react';
 
 export interface PropRow {
   name: string;
@@ -7,32 +7,55 @@ export interface PropRow {
   description: ReactNode;
 }
 
-export function PropTable({ rows, nameHeader = 'Name' }: { rows: PropRow[]; nameHeader?: string }) {
+export function PropTable({
+  caption,
+  rows,
+  nameHeader = 'Name',
+}: {
+  caption: string;
+  rows: PropRow[];
+  nameHeader?: string;
+}) {
+  if (rows.length === 0) {
+    return (
+      <div className="rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
+        No matching entries for your filter.
+      </div>
+    );
+  }
+
   return (
-    <div className="overflow-x-auto rounded-xl border border-border/70">
-      <table className="w-full min-w-[40rem] text-left text-sm">
-        <thead className="bg-muted/50 text-[11px] uppercase tracking-[0.12em] text-muted-foreground">
+    <div
+      className="api-table-wrap"
+      tabIndex={0}
+      role="region"
+      aria-label={caption}
+    >
+      <table className="api-table">
+        <caption className="sr-only">{caption}</caption>
+        <thead>
           <tr>
-            <th className="px-4 py-3 font-semibold">{nameHeader}</th>
-            <th className="px-4 py-3 font-semibold">Type</th>
-            <th className="px-4 py-3 font-semibold">Default</th>
-            <th className="px-4 py-3 font-semibold">Description</th>
+            <th scope="col">{nameHeader}</th>
+            <th scope="col">Type</th>
+            <th scope="col">Default</th>
+            <th scope="col">Description</th>
           </tr>
         </thead>
         <tbody>
-          {rows.map((row, index) => (
-            <tr
-              key={row.name}
-              className={`align-top border-t border-border/70 ${index % 2 === 1 ? 'bg-muted/20' : 'bg-transparent'}`}
-            >
-              <td className="px-4 py-3 font-mono text-[13px] font-medium text-foreground">{row.name}</td>
-              <td className="px-4 py-3">
-                <code className="inline-block max-w-[16rem] whitespace-pre-wrap break-words rounded-md bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] leading-relaxed text-primary">
+          {rows.map((row) => (
+            <tr key={row.name}>
+              <th scope="row">{row.name}</th>
+              <td data-label="Type">
+                <code className="inline-block max-w-[16rem] whitespace-pre-wrap break-words rounded-md bg-[var(--brand-soft)] px-1.5 py-0.5 font-mono text-[11.5px] text-[var(--brand-fg)]">
                   {row.type}
                 </code>
               </td>
-              <td className="px-4 py-3 font-mono text-[12px] text-muted-foreground">{row.default ?? '—'}</td>
-              <td className="px-4 py-3 leading-relaxed text-muted-foreground">{row.description}</td>
+              <td data-label="Default" className="font-mono text-[12px] text-muted-foreground">
+                {row.default ?? '—'}
+              </td>
+              <td data-label="Description" className="leading-relaxed text-muted-foreground">
+                {row.description}
+              </td>
             </tr>
           ))}
         </tbody>

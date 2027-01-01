@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 
 type Theme = 'light' | 'dark';
 
@@ -9,12 +9,13 @@ interface ThemeContextType {
 }
 
 const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
-
 const STORAGE_KEY = 'theme';
 
-const getSystemTheme = (): Theme => (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+const getSystemTheme = (): Theme =>
+  window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 
-const isTheme = (value: string | null): value is Theme => value === 'light' || value === 'dark';
+const isTheme = (value: string | null): value is Theme =>
+  value === 'light' || value === 'dark';
 
 const applyThemeClass = (theme: Theme) => {
   const root = document.documentElement;
@@ -23,11 +24,11 @@ const applyThemeClass = (theme: Theme) => {
   root.dataset.theme = theme;
 };
 
-export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+export const ThemeProvider = ({ children }: { children: ReactNode }) => {
   const [theme, setThemeState] = useState<Theme>(() => {
     if (typeof window === 'undefined') return 'light';
-    const savedTheme = localStorage.getItem(STORAGE_KEY);
-    return isTheme(savedTheme) ? savedTheme : getSystemTheme();
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return isTheme(saved) ? saved : getSystemTheme();
   });
 
   useEffect(() => {
@@ -38,8 +39,8 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const onChange = () => {
-      const savedTheme = localStorage.getItem(STORAGE_KEY);
-      if (!isTheme(savedTheme)) {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (!isTheme(saved)) {
         setThemeState(getSystemTheme());
       }
     };
@@ -48,12 +49,13 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, []);
 
   const setTheme = (next: Theme) => setThemeState(next);
+  const toggleTheme = () => setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'light' ? 'dark' : 'light'));
-  };
-
-  return <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme }}>
+      {children}
+    </ThemeContext.Provider>
+  );
 };
 
 export const useTheme = () => {

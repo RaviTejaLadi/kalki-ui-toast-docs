@@ -1,29 +1,50 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import App from './App';
-import 'kalki-ui/styles.css';
-import './index.css';
-import './docs.css';
 import { Toaster } from 'kalki-ui-toast';
-import { ThemeProvider, useTheme } from './components/context/ThemeContext.js';
-import { useToastStore } from './store/useToastPositionStore';
+import App from './App';
+import './index.css';
+import { ThemeProvider, useTheme } from './components/context/ThemeContext';
+import { useToastConfigStore } from './store/useToastConfigStore';
 
-const Main = () => {
-  const { position } = useToastStore();
+function RootShell() {
   const { theme } = useTheme();
+  const cfg = useToastConfigStore();
+
+  const resolvedTheme = cfg.themeOverride === 'sync' ? theme : cfg.themeOverride;
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <>
       <App />
-      <Toaster position={position} theme={theme} />
-    </div>
+      <Toaster
+        position={cfg.position}
+        theme={resolvedTheme}
+        expand={cfg.expand}
+        richColors={cfg.richColors}
+        invert={cfg.invert}
+        showClose={cfg.showClose}
+        showIcon={cfg.showIcon}
+        showProgress={cfg.showProgress}
+        pauseOnHover={cfg.pauseOnHover}
+        pauseOnFocusLoss={cfg.pauseOnFocusLoss}
+        dismissible={cfg.dismissible}
+        rounded={cfg.rounded}
+        dedupe={cfg.dedupe}
+        swipeDirection={cfg.swipeDirection}
+        dir={cfg.dir}
+        duration={cfg.duration}
+        visibleToasts={cfg.visibleToasts}
+        offset={cfg.offset}
+        gap={cfg.gap}
+        hotkey={cfg.hotkey}
+      />
+    </>
   );
-};
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ThemeProvider>
-      <Main />
+      <RootShell />
     </ThemeProvider>
   </StrictMode>
 );
