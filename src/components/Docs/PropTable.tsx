@@ -20,24 +20,19 @@ export function PropTable({
   if (rows.length === 0) return null;
 
   return (
-    <div
-      className="overflow-x-auto rounded-xl border border-border bg-card"
-      tabIndex={0}
-      role="region"
-      aria-label={caption}
-    >
+    <div tabIndex={0} role="region" aria-label={caption} className="api-table-region rounded-xl">
       <Table aria-label={caption}>
-        <TableHead>
-          <TableRow>
+        <TableHead className="border-b border-border/80 bg-muted/50">
+          <TableRow className="hover:bg-transparent">
             <TableCell isHeader scope="col">{nameHeader}</TableCell>
             <TableCell isHeader scope="col">Type</TableCell>
             <TableCell isHeader scope="col">Default</TableCell>
             <TableCell isHeader scope="col">Description</TableCell>
           </TableRow>
         </TableHead>
-        <TableBody>
+        <TableBody className="divide-y divide-border/70">
           {rows.map((row) => (
-            <TableRow key={row.name}>
+            <TableRow key={row.name} className="border-border/70">
               <TableCell isHeader scope="row" className="whitespace-nowrap font-mono text-[13px] font-semibold">
                 {row.name}
               </TableCell>

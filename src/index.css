@@ -109,6 +109,7 @@ html.dark {
   *::before,
   *::after {
     box-sizing: border-box;
+    border-color: hsl(var(--border));
   }
 
   html {
@@ -230,6 +231,19 @@ html.dark .band-subtle::before {
   background-color: hsl(var(--background));
   background-image: radial-gradient(hsl(var(--foreground) / 0.09) 1px, transparent 1px);
   background-size: 16px 16px;
+}
+
+.api-table-region > div {
+  border-color: hsl(var(--border)) !important;
+  background-color: hsl(var(--card));
+}
+
+.api-table-region thead {
+  border-bottom-color: hsl(var(--border)) !important;
+}
+
+.api-table-region tbody > tr {
+  border-color: hsl(var(--border) / 0.7) !important;
 }
 
 .code-shell {
